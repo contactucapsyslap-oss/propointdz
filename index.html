@@ -608,7 +608,14 @@ position: static;
       border-radius: var(--radius-md);
       transition: var(--transition);
     }
+    
+.cat-hub-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
 
+    
     .cat-hub-card:hover .cat-hub-cta {
       background: var(--primary);
       color: #FFFFFF;
@@ -3068,7 +3075,7 @@ position: static;
             ? firstWithImg.img.trim()
             : makeHardwareSvgDataUri(meta.key, meta.title, meta.title);
 
-          return (
+return (
   '<article class="cat-hub-card js-open-cat-hub" data-cat="' + escapeHtml(meta.key) + '">' +
     '<div class="cat-hub-media">' +
       '<img src="' + escapeHtml(previewImg) + '" alt="' + escapeHtml(meta.title) + '" loading="lazy" />' +
@@ -3079,8 +3086,10 @@ position: static;
     '<p class="cat-hub-desc">' + escapeHtml(meta.desc) + '</p>' +
     '<div class="cat-hub-cta">' +
       '<span>Voir les modèles</span>' +
-      '<span class="cat-count-badge">' + count + (count > 1 ? ' modèles' : ' modèle') + '</span>' +
-      '<span>&rarr;</span>' +
+      '<span class="cat-hub-right">' +
+        '<span class="cat-count-badge">' + count + (count > 1 ? ' modèles' : ' modèle') + '</span>' +
+        '<span>&rarr;</span>' +
+      '</span>' +
     '</div>' +
   '</article>'
 );
