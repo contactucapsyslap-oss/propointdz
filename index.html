@@ -3069,21 +3069,21 @@ position: static;
             : makeHardwareSvgDataUri(meta.key, meta.title, meta.title);
 
           return (
-            '<article class="cat-hub-card js-open-cat-hub" data-cat="' + escapeHtml(meta.key) + '">' +
-              '<div class="cat-hub-media">' +
-                '<span class="cat-count-badge">' + count + (count > 1 ? ' modèles' : ' modèle') + '</span>' +
-                '<img src="' + escapeHtml(previewImg) + '" alt="' + escapeHtml(meta.title) + '" loading="lazy" />' +
-              '</div>' +
-              '<div class="cat-hub-title">' +
-                '<span>' + escapeHtml(meta.title) + '</span>' +
-              '</div>' +
-              '<p class="cat-hub-desc">' + escapeHtml(meta.desc) + '</p>' +
-              '<div class="cat-hub-cta">' +
-                '<span>Voir les modèles</span>' +
-                '<span>&rarr;</span>' +
-              '</div>' +
-            '</article>'
-          );
+  '<article class="cat-hub-card js-open-cat-hub" data-cat="' + escapeHtml(meta.key) + '">' +
+    '<div class="cat-hub-media">' +
+      '<img src="' + escapeHtml(previewImg) + '" alt="' + escapeHtml(meta.title) + '" loading="lazy" />' +
+    '</div>' +
+    '<div class="cat-hub-title">' +
+      '<span>' + escapeHtml(meta.title) + '</span>' +
+    '</div>' +
+    '<p class="cat-hub-desc">' + escapeHtml(meta.desc) + '</p>' +
+    '<div class="cat-hub-cta">' +
+      '<span>Voir les modèles</span>' +
+      '<span class="cat-count-badge">' + count + (count > 1 ? ' modèles' : ' modèle') + '</span>' +
+      '<span>&rarr;</span>' +
+    '</div>' +
+  '</article>'
+);
         }).join("");
         return;
       }
