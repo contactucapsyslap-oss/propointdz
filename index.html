@@ -750,14 +750,46 @@ position: static;
       text-transform: uppercase;
     }
 
-    .card-code-pill {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
+.card-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  padding: 2px 8px;
+  border-radius: 6px;
+  line-height: 1.2;
+}
+
+.card-code-pill svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.card-code-pill.is-barcode {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  background: #000000;
+  color: #ffffff;
+  padding: 5px 8px 4px;
+  line-height: 1;
+}
+
+.card-code-pill.is-barcode .barcode-svg {
+  display: block;
+  width: 84px;
+  height: 18px;
+}
+
+.card-code-pill.is-barcode .barcode-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
 
     .card-model {
       font-size: 15px;
@@ -3163,7 +3195,39 @@ return (
             '<div class="card-media js-details-trigger" data-ref="' + safeRefAttr + '">' + mediaHtml + '</div>' +
             '<div class="card-top-row">' +
               '<span class="card-brand-tag">' + escapeHtml(item.catLabel || item.cat) + '</span>' +
-              (item.code ? '<span class="card-code-pill">#' + escapeHtml(item.code) + '</span>' : '') +
+              (item.code
+  ? '<span class="card-code-pill is-barcode">' +
+      '<svg class="barcode-svg" viewBox="0 0 110 26" width="84" height="20" aria-hidden="true">' +
+        '<rect x="2" y="0" width="2" height="26" fill="currentColor"/>' +
+        '<rect x="6" y="0" width="1" height="26" fill="currentColor"/>' +
+        '<rect x="9" y="0" width="3" height="26" fill="currentColor"/>' +
+        '<rect x="14" y="0" width="1.5" height="26" fill="currentColor"/>' +
+        '<rect x="18" y="0" width="2.5" height="26" fill="currentColor"/>' +
+        '<rect x="23" y="0" width="1" height="26" fill="currentColor"/>' +
+        '<rect x="26" y="0" width="3" height="26" fill="currentColor"/>' +
+        '<rect x="31" y="0" width="1.5" height="26" fill="currentColor"/>' +
+        '<rect x="35" y="0" width="2" height="26" fill="currentColor"/>' +
+        '<rect x="39" y="0" width="3.5" height="26" fill="currentColor"/>' +
+        '<rect x="45" y="0" width="1" height="26" fill="currentColor"/>' +
+        '<rect x="48" y="0" width="2.5" height="26" fill="currentColor"/>' +
+        '<rect x="53" y="0" width="1.5" height="26" fill="currentColor"/>' +
+        '<rect x="57" y="0" width="3" height="26" fill="currentColor"/>' +
+        '<rect x="62" y="0" width="1" height="26" fill="currentColor"/>' +
+        '<rect x="65" y="0" width="2.5" height="26" fill="currentColor"/>' +
+        '<rect x="70" y="0" width="1.5" height="26" fill="currentColor"/>' +
+        '<rect x="74" y="0" width="3" height="26" fill="currentColor"/>' +
+        '<rect x="79" y="0" width="1" height="26" fill="currentColor"/>' +
+        '<rect x="82" y="0" width="2.5" height="26" fill="currentColor"/>' +
+        '<rect x="87" y="0" width="1.5" height="26" fill="currentColor"/>' +
+        '<rect x="91" y="0" width="3" height="26" fill="currentColor"/>' +
+        '<rect x="96" y="0" width="1" height="26" fill="currentColor"/>' +
+        '<rect x="99" y="0" width="2" height="26" fill="currentColor"/>' +
+        '<rect x="103" y="0" width="3" height="26" fill="currentColor"/>' +
+        '<rect x="108" y="0" width="1" height="26" fill="currentColor"/>' +
+      '</svg>' +
+      '<span class="barcode-num">' + escapeHtml(item.code) + '</span>' +
+    '</span>'
+  : '') +
             '</div>' +
             '<h3 class="card-model" title="' + escapeHtml(item.model) + '">' + escapeHtml(item.model) + '</h3>' +
             '<div class="specs-2x2">' + specsHtml + '</div>' +
